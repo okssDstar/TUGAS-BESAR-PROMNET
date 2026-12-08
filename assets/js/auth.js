@@ -85,7 +85,7 @@ function loginSSO(emailRaw, passwordRaw) {
 }
 
 // Menghapus sesi login member dan mengarahkan kembali ke halaman login
-function logoutSSO(redirectPath = '../login.html') {
+function logoutSSO(redirectPath = 'login.html') {
   const currentId = getCurrentUserId();
   if (currentId) {
     const users = readCollection(STORE_KEYS.USERS);
@@ -100,7 +100,7 @@ function logoutSSO(redirectPath = '../login.html') {
 function requireMemberAuth() {
   const user = getCurrentUser();
   if (!user || user.role === 'Petugas') {
-    window.location.href = '../login.html';
+    window.location.href = 'login.html';
     return null;
   }
   return user;
@@ -118,7 +118,7 @@ function initMemberPage() {
 
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => logoutSSO('../login.html'));
+    logoutBtn.addEventListener('click', () => logoutSSO('login.html'));
   }
 
   // Sisipkan tombol Reset Semua Data beserta konfirmasi inline pada bagian bawah sidebar
@@ -146,7 +146,7 @@ function initMemberPage() {
       document.getElementById('sidebarResetYes'),
       document.getElementById('sidebarResetNo'),
       () => {
-        window.location.href = '../login.html';
+        window.location.href = 'login.html';
       }
     );
   }
@@ -178,7 +178,7 @@ function initLoginPage() {
 
   const existing = getCurrentUser();
   if (existing && existing.role !== 'Petugas') {
-    window.location.href = 'app/dashboard.html';
+    window.location.href = 'dashboard.html';
     return;
   }
 
@@ -229,7 +229,7 @@ function initLoginPage() {
       return;
     }
 
-    window.location.href = 'app/dashboard.html';
+    window.location.href = 'dashboard.html';
   });
 
   // Proses form pendaftaran akun member baru
@@ -260,7 +260,7 @@ function initLoginPage() {
       return;
     }
 
-    window.location.href = 'app/dashboard.html';
+    window.location.href = 'dashboard.html';
   });
 
   // Hubungkan tombol Reset Semua Data pada kotak status di bawah form login

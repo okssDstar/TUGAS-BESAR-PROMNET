@@ -1,24 +1,80 @@
 {
   "cleanUrls": false,
+  "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/portal-pengguna/index.html",
-      "permanent": false
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/portal-pengguna",
-      "destination": "/portal-pengguna/index.html",
-      "permanent": false
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/portal-pengguna/:path*",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/portal-petugas",
-      "destination": "/portal-petugas/index.html",
+      "destination": "/petugas.html",
       "permanent": false
     },
     {
-      "source": "/portal-pengguna/app",
-      "destination": "/portal-pengguna/app/dashboard.html",
+      "source": "/portal-petugas/index.html",
+      "destination": "/petugas.html",
+      "permanent": false
+    },
+    {
+      "source": "/portal-petugas/scanner.html",
+      "destination": "/scanner.html",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html",
+      "permanent": false
+    },
+    {
+      "source": "/kendaraan",
+      "destination": "/kendaraan.html",
+      "permanent": false
+    },
+    {
+      "source": "/langganan",
+      "destination": "/langganan.html",
+      "permanent": false
+    },
+    {
+      "source": "/kartu",
+      "destination": "/kartu.html",
+      "permanent": false
+    },
+    {
+      "source": "/histori",
+      "destination": "/histori.html",
+      "permanent": false
+    },
+    {
+      "source": "/bantuan",
+      "destination": "/bantuan.html",
+      "permanent": false
+    },
+    {
+      "source": "/petugas",
+      "destination": "/petugas.html",
+      "permanent": false
+    },
+    {
+      "source": "/scanner",
+      "destination": "/scanner.html",
       "permanent": false
     }
   ]

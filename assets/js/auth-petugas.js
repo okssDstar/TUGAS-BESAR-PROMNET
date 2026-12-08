@@ -56,14 +56,14 @@ function getCurrentPetugas() {
 // Menghapus sesi login petugas dan kembali ke halaman login petugas
 function logoutPetugas() {
   localStorage.removeItem(SESSION_PETUGAS_KEY);
-  window.location.href = 'index.html';
+  window.location.href = 'petugas.html';
 }
 
 // Melindungi halaman scanner agar hanya bisa dibuka jika petugas sudah login
 function requirePetugasAuth() {
   const petugas = getCurrentPetugas();
   if (!petugas) {
-    window.location.href = 'index.html';
+    window.location.href = 'petugas.html';
     return null;
   }
   return petugas;

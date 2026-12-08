@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login Petugas Pos Jaga - Sekarep Park</title>
   <link rel="stylesheet" href="assets/css/scanner.css">
+  <script src="assets/js/frame-guard.js"></script>
 </head>
 <body>
   <!-- Pembungkus halaman login petugas agar berada di tengah layar -->
@@ -47,7 +48,7 @@
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.65rem; border-top: 1px solid var(--border-light);">
-          <a href="../portal-pengguna/index.html">Kembali ke Portal Pengguna</a>
+          <a href="landing.html">Kembali ke Portal Pengguna</a>
           <button type="button" class="btn-ptg" id="ptgResetBtn" style="padding: 0.32rem 0.65rem; font-size: 0.8rem;">Reset Data</button>
         </div>
 
@@ -67,7 +68,7 @@
   </div>
 
   <!-- Skrip penyimpanan data lokal dan autentikasi petugas -->
-  <script src="../portal-pengguna/assets/js/store.js"></script>
+  <script src="assets/js/store.js"></script>
   <script src="assets/js/auth-petugas.js"></script>
 </body>
 </html>
