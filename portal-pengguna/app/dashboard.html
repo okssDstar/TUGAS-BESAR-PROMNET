@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Member - Sekarep Park</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+  <!-- Latar belakang gelap saat menu drawer dibuka di perangkat mobile -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar navigasi utama member -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-top">
+          <a href="../index.html" class="brand-logo">
+            <span class="brand-mark">SP</span>
+            <span>Sekarep Park</span>
+          </a>
+          <div class="sidebar-user" id="sidebarUserInfo">Memuat profil...</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item active">Dashboard</a>
+          <a href="kendaraan.html" class="nav-item">Kendaraan Saya</a>
+          <a href="langganan.html" class="nav-item">Langganan dan Bayar</a>
+          <a href="kartu.html" class="nav-item">Kartu Parkir (QR)</a>
+          <a href="histori.html" class="nav-item">Histori Parkir</a>
+          <a href="bantuan.html" class="nav-item">Bantuan (CS)</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-logout" id="logoutBtn">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <!-- Konten utama halaman Dashboard -->
+    <main class="app-main">
+      <!-- Baris atas khusus mobile untuk membuka sidebar -->
+      <div class="mobile-topbar">
+        <a href="../index.html" class="brand-logo">
+          <span class="brand-mark">SP</span>
+          <span>Sekarep Park</span>
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" id="openDrawerBtn">Menu</button>
+      </div>
+
+      <!-- Judul sambutan pengguna dan tombol cepat ke Kartu Digital -->
+      <div class="app-topbar">
+        <div>
+          <h1 id="welcomeTitle">Dashboard Akun</h1>
+          <p id="welcomeSubtitle">Ringkasan status langganan, kendaraan, dan aktivitas gerbang.</p>
+        </div>
+        <a href="kartu.html" class="btn btn-primary">Buka Kartu Digital</a>
+      </div>
+
+      <!-- Wadah banner pengingat (belum ada kendaraan, masa berlaku, status kartu fisik) -->
+      <div id="bannerContainer"></div>
+
+      <!-- 4 kartu ringkasan angka (dimulai dari 0 jika belum ada data) -->
+      <section class="stats-grid" id="statsGrid"></section>
+
+      <!-- Dua kolom bawah: pintasan kartu digital dan 3 histori parkir terakhir -->
+      <div class="dash-grid">
+        <section class="card stack">
+          <div class="row-between">
+            <h3>Shortcut Kartu Digital dan Gerbang</h3>
+            <span class="badge badge-accent">QR Dinamis</span>
+          </div>
+          <p class="muted small">
+            Tunjukkan QR Code aktif pada menu Kartu Parkir di Gerbang Utama atau Gerbang Timur.
+            Untuk paket motor, pastikan hanya 1 motor yang berada di dalam kampus.
+          </p>
+          <div id="activePlatesBox" class="row-gap"></div>
+          <div class="row-gap">
+            <a href="kartu.html" class="btn btn-primary">Tampilkan QR</a>
+            <a href="kendaraan.html" class="btn btn-outline">Kelola Kendaraan</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row-between" style="margin-bottom: 0.85rem;">
+            <h3>3 Histori Terakhir</h3>
+            <a href="histori.html" class="small" style="color: var(--blue-dark); font-weight: 600;">Lihat semua</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plat</th>
+                  <th>Gerbang</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentHistoriBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Navigasi bawah khusus tampilan mobile -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="active">Home</a>
+    <a href="kendaraan.html">Kendaraan</a>
+    <a href="kartu.html">QR Kartu</a>
+    <a href="langganan.html">Bayar</a>
+    <a href="histori.html">Histori</a>
+  </nav>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    (function () {
+      // Pastikan pengguna sudah login dan pasang event sidebar
+      const user = initMemberPage();
+      if (!user) return;
+
+      document.getElementById('welcomeTitle').textContent = `Halo, ${user.nama}`;
+      document.getElementById('welcomeSubtitle').textContent = `${user.role} - ${user.unit} - ${user.email}`;
+
+      // Ambil seluruh data milik pengguna aktif dari localStorage
+      const kendaraan = readCollection(STORE_KEYS.KENDARAAN).filter((k) => k.userId === user.id);
+      const langganan = readCollection(STORE_KEYS.LANGGANAN).filter((l) => l.userId === user.id);
+      const kartuFisik = readCollection(STORE_KEYS.KARTU_FISIK).filter((c) => c.userId === user.id);
+      const histori = readCollection(STORE_KEYS.HISTORI).filter((h) => h.userId === user.id);
+
+      const aktifLangganan = langganan.filter((l) => isLanggananAktif(l));
+      const expiringSoon = aktifLangganan.filter((l) => hitungSisaHari(l.tgl_berakhir) <= 14);
+      const cetakAktif = kartuFisik.find((c) => c.status_cetak !== 'siap_diambil') || kartuFisik[0];
+
+      // Bangun banner notifikasi sesuai kondisi data akun saat ini
+      const bannerBox = document.getElementById('bannerContainer');
+      const banners = [];
+
+      if (kendaraan.length === 0) {
+        banners.push(`
+          <div class="notice-banner notice-accent">
+            <div>
+              <strong>Akun kamu belum memiliki kendaraan terdaftar.</strong>
+              <div class="muted small">Daftarkan motor (maks. 2 per paket Rp50.000) atau mobil (Rp120.000/unit) lalu selesaikan pembayaran.</div>
+            </div>
+            <a href="kendaraan.html" class="btn btn-primary btn-sm">Daftarkan Kendaraan</a>
+          </div>
+        `);
+      }
+
+      if (expiringSoon.length > 0) {
+        const minHari = Math.min(...expiringSoon.map((l) => hitungSisaHari(l.tgl_berakhir)));
+        banners.push(`
+          <div class="notice-banner notice-accent">
+            <div>
+              <strong>Peringatan Masa Berlaku: Langganan tersisa ${minHari} hari (H-${minHari})</strong>
+              <div class="muted small">Segera lakukan perpanjangan sebelum masa aktif berakhir agar QR Code tetap aktif.</div>
+            </div>
+            <a href="langganan.html" class="btn btn-primary btn-sm">Perpanjang Sekarang</a>
+          </div>
+        `);
+      }
+
+      if (cetakAktif) {
+        const statusLabel = cetakAktif.status_cetak === 'dicetak'
+          ? 'Sedang Dicetak'
+          : cetakAktif.status_cetak === 'siap_diambil'
+          ? 'Siap Diambil di Pos Layanan Utama'
+          : 'Diajukan';
+        banners.push(`
+          <div class="notice-banner">
+            <div>
+              <strong>Status Kartu Fisik (${cetakAktif.tema_warna}): ${statusLabel}</strong>
+              <div class="muted small">Lokasi pengambilan: ${cetakAktif.lokasi_ambil}.</div>
+            </div>
+            <a href="kartu.html" class="btn btn-outline btn-sm">Lacak Kartu</a>
+          </div>
+        `);
+      }
+
+      bannerBox.innerHTML = banners.join('');
+
+      // Hitung statistik ringkas dari data akun (mulai dari 0 jika kosong)
+      const motorCount = kendaraan.filter((k) => k.jenis === 'motor').length;
+      const mobilCount = kendaraan.filter((k) => k.jenis === 'mobil').length;
+      const diDalamCount = kendaraan.filter((k) => k.posisi === 'di_dalam').length;
+
+      document.getElementById('statsGrid').innerHTML = `
+        <article class="card stat-card">
+          <div class="stat-label">Kendaraan Terdaftar</div>
+          <div class="stat-value">${kendaraan.length} Unit</div>
+          <div class="stat-sub">${motorCount} Motor, ${mobilCount} Mobil</div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-label">Langganan Aktif</div>
+          <div class="stat-value">${aktifLangganan.length} Paket</div>
+          <div class="stat-sub">${aktifLangganan.length > 0 ? 'QR Parkir Siap' : 'Belum ada paket aktif'}</div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-label">Posisi di Kampus</div>
+          <div class="stat-value">${diDalamCount} Unit</div>
+          <div class="stat-sub">Sedang berada di area</div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-label">Total Sesi Histori</div>
+          <div class="stat-value">${histori.length} Log</div>
+          <div class="stat-sub">Gerbang Utama dan Timur</div>
+        </article>
+      `;
+
+      // Tampilkan daftar plat nomor terdaftar dan posisinya
+      const platesBox = document.getElementById('activePlatesBox');
+      if (kendaraan.length === 0) {
+        platesBox.innerHTML = `<span class="muted small">Belum ada plat terdaftar.</span>`;
+      } else {
+        platesBox.innerHTML = kendaraan.map((k) => {
+          const posBadge = k.posisi === 'di_dalam'
+            ? '<span class="badge badge-active">Di Dalam</span>'
+            : '<span class="badge badge-muted">Di Luar</span>';
+          return `<div class="plate-chip">
+            <strong>${k.plat}</strong> <span class="muted small">(${k.jenis})</span> ${posBadge}
+          </div>`;
+        }).join('');
+      }
+
+      // Tampilkan maksimal 3 riwayat keluar-masuk terbaru
+      const tbody = document.getElementById('recentHistoriBody');
+      if (histori.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="muted" style="text-align:center;">Belum ada riwayat parkir.</td></tr>`;
+      } else {
+        tbody.innerHTML = histori.slice(0, 3).map((h) => {
+          const badge = h.status_sesi === 'di_dalam'
+            ? '<span class="badge badge-active">Masuk</span>'
+            : '<span class="badge badge-muted">Selesai</span>';
+          return `<tr>
+            <td><strong>${h.plat}</strong></td>
+            <td>${h.gerbang}</td>
+            <td>${badge}</td>
+          </tr>`;
+        }).join('');
+      }
+    })();
+  </script>
+</body>
+</html>

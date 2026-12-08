@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Petugas Pos Jaga - Sekarep Park</title>
+  <link rel="stylesheet" href="assets/css/scanner.css">
+</head>
+<body>
+  <!-- Pembungkus halaman login petugas agar berada di tengah layar -->
+  <div class="login-ptg-wrap">
+    <div class="panel-box login-box">
+
+      <!-- Bagian judul dan identitas portal petugas -->
+      <div class="login-header">
+        <div class="petugas-brand">
+          <span class="brand-mark">SP</span>
+          <span>Sekarep Park - Pos Gerbang</span>
+        </div>
+        <h1>Portal Petugas Pos Jaga</h1>
+        <p>Masuk menggunakan akun resmi petugas operasional gerbang kampus.</p>
+      </div>
+
+      <!-- Form login petugas tanpa fitur pendaftaran baru -->
+      <form id="petugasLoginForm" novalidate>
+        <div class="field-group">
+          <label for="ptgEmail" class="field-label">Email Petugas (@upiw.edu)</label>
+          <input type="email" id="ptgEmail" class="input-field" placeholder="contoh: petugas1@upiw.edu" required>
+        </div>
+
+        <div class="field-group">
+          <label for="ptgPass" class="field-label">Kata Sandi</label>
+          <input type="password" id="ptgPass" class="input-field" placeholder="Masukkan kata sandi" required>
+        </div>
+
+        <!-- Wadah pesan kesalahan validasi login -->
+        <p id="ptgError" class="error-msg"></p>
+        <button type="submit" class="btn-ptg btn-ptg-yellow">Masuk ke Scanner</button>
+      </form>
+
+      <!-- Informasi 2 akun petugas tetap untuk kebutuhan demo dan tombol reset data -->
+      <div class="login-footer-note">
+        <div style="margin-bottom: 0.75rem;">
+          <strong style="color: var(--navy); display: block; margin-bottom: 0.25rem;">Akun Petugas Tetap:</strong>
+          <div>1. petugas1@upiw.edu (sandi: petugas123)</div>
+          <div>2. petugas2@upiw.edu (sandi: petugas456)</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.65rem; border-top: 1px solid var(--border-light);">
+          <a href="../portal-pengguna/index.html">Kembali ke Portal Pengguna</a>
+          <button type="button" class="btn-ptg" id="ptgResetBtn" style="padding: 0.32rem 0.65rem; font-size: 0.8rem;">Reset Data</button>
+        </div>
+
+        <!-- Konfirmasi reset inline tanpa popup browser -->
+        <div id="ptgResetConfirm" style="display: none; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.65rem; flex-wrap: wrap;">
+          <span>Hapus data pengguna dan transaksi?</span>
+          <div style="display: flex; gap: 0.4rem;">
+            <button type="button" class="btn-ptg btn-ptg-danger" id="ptgResetYes" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;">Ya, Reset</button>
+            <button type="button" class="btn-ptg" id="ptgResetNo" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;">Batal</button>
+          </div>
+        </div>
+
+        <div id="ptgResetFeedback" class="feedback-msg"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Skrip penyimpanan data lokal dan autentikasi petugas -->
+  <script src="../portal-pengguna/assets/js/store.js"></script>
+  <script src="assets/js/auth-petugas.js"></script>
+</body>
+</html>

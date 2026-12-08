@@ -1,0 +1,496 @@
+/* Gaya tata letak dan komponen halaman internal member (app/*.html) */
+
+/* Kerangka utama dua kolom: sidebar kiri tetap dan area konten kanan */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+}
+
+/* Sidebar navigasi kiri berwarna navy */
+.sidebar {
+  width: 248px;
+  background-color: var(--navy);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-top {
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar .brand-logo,
+.sidebar .brand-title,
+.sidebar .brand-sub {
+  color: #FFFFFF;
+}
+
+.sidebar-user {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius);
+  background-color: rgba(255, 255, 255, 0.08);
+  font-size: 0.84rem;
+}
+
+.sidebar-user strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #FFFFFF;
+}
+
+.sidebar-user span {
+  color: #CBD5E1;
+  font-size: 0.78rem;
+}
+
+.sidebar-nav {
+  padding: 0.9rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: block;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius);
+  color: #CBD5E1;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item.active {
+  background-color: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-logout {
+  width: 100%;
+  background-color: transparent;
+  color: #FECACA;
+  border: 1px solid rgba(254, 202, 202, 0.4);
+}
+
+.btn-logout:hover {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #FFFFFF;
+}
+
+/* Area konten utama di sebelah kanan sidebar */
+.app-main {
+  flex: 1;
+  margin-left: 248px;
+  padding: 1.75rem 2rem 3rem;
+  max-width: 100%;
+}
+
+.app-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-topbar h1 {
+  font-size: 1.55rem;
+}
+
+.app-topbar p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Navigasi khusus perangkat mobile (topbar dan bottom-nav) */
+.mobile-topbar {
+  display: none;
+}
+
+.drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 26, 58, 0.55);
+  z-index: 150;
+}
+
+.drawer-backdrop.open {
+  display: block;
+}
+
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  z-index: 190;
+  padding: 0.45rem 0.25rem;
+  justify-content: space-around;
+}
+
+.bottom-nav a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+}
+
+.bottom-nav a.active {
+  color: var(--navy);
+  background-color: var(--yellow);
+}
+
+/* Banner pemberitahuan dan peringatan masa berlaku */
+.notice-banner {
+  border-radius: var(--radius);
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+}
+
+.notice-accent {
+  background-color: var(--cream);
+  border-color: #FDE047;
+  border-left: 4px solid #EAB308;
+}
+
+/* Grid statistik ringkas dan grid dua kolom halaman dalam */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  padding: 1.15rem;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stat-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Item daftar kendaraan, tagihan, dan kartu fisik */
+.list-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 0.95rem 1rem;
+  margin-bottom: 0.8rem;
+  background-color: var(--bg-page);
+}
+
+.plate-chip {
+  border: 1px solid var(--border-light);
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  font-size: 0.86rem;
+}
+
+/* Tab filter kategori kendaraan dan preview unggahan STNK */
+.tabs-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.preview-img {
+  max-height: 150px;
+  border-radius: var(--radius);
+  margin-top: 0.5rem;
+  border: 1px solid var(--border-light);
+  object-fit: cover;
+  display: none;
+}
+
+/* Tabel riwayat langganan, histori parkir, dan tiket CS */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  padding: 0.72rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background-color: var(--bg-page);
+  font-weight: 600;
+}
+
+/* Komponen Kartu Digital QR dan Pratinjau Kartu Fisik */
+.digital-pass {
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.digital-pass .muted {
+  color: #CBD5E1;
+}
+
+.qr-container-box {
+  background-color: #FFFFFF;
+  color: var(--navy);
+  border-radius: 4px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.85rem 0;
+  position: relative;
+  min-height: 180px;
+}
+
+.expired-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 26, 58, 0.94);
+  color: #FFFFFF;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.expired-overlay.show {
+  display: flex;
+}
+
+.physical-preview {
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border-color);
+  color: #FFFFFF;
+}
+
+.theme-navy {
+  background-color: var(--navy);
+}
+
+.theme-blue {
+  background-color: var(--blue-dark);
+}
+
+.theme-slate {
+  background-color: var(--slate-dark);
+}
+
+.stepper {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.step-pill {
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+}
+
+.step-pill.done {
+  background-color: var(--success-bg);
+  border-color: #BBF7D0;
+  color: var(--success);
+}
+
+/* Modal checkout pembayaran QRIS dan Virtual Account */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 26, 58, 0.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 460px;
+  padding: 1.4rem;
+  border: 1px solid var(--border-color);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.summary-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  padding: 0.85rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.payment-code-box {
+  text-align: center;
+  padding: 0.85rem;
+  border: 1px dashed var(--blue);
+  border-radius: var(--radius);
+  background-color: #EFF6FF;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+/* Aturan responsif untuk tablet dan layar mobile */
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dash-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .app-main {
+    margin-left: 0;
+    padding: 1rem 1rem 5rem;
+  }
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--navy);
+    color: #FFFFFF;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.1rem;
+  }
+  .mobile-topbar .brand-logo,
+  .mobile-topbar .brand-title,
+  .mobile-topbar .brand-sub {
+    color: #FFFFFF;
+  }
+  .bottom-nav {
+    display: flex;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

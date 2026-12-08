@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanner Pos Jaga - Sekarep Park</title>
+  <link rel="stylesheet" href="assets/css/scanner.css">
+</head>
+<body>
+  <!-- Baris navigasi atas petugas: pemilih gerbang, mode arah, nama petugas, reset data, dan logout -->
+  <header class="petugas-topbar">
+    <div class="petugas-brand">
+      <span class="brand-mark">SP</span>
+      <span>Sekarep Park - Pos Jaga</span>
+    </div>
+
+    <div class="petugas-controls">
+      <label for="gateSelect" class="control-label">Gerbang:</label>
+      <select id="gateSelect" class="select-field">
+        <option value="Gerbang Utama">Gerbang Utama</option>
+        <option value="Gerbang Timur">Gerbang Timur</option>
+      </select>
+
+      <label for="arahSelect" class="control-label">Arah:</label>
+      <select id="arahSelect" class="select-field">
+        <option value="AUTO">Otomatis (Masuk / Keluar)</option>
+        <option value="MASUK">Paksa Masuk</option>
+        <option value="KELUAR">Paksa Keluar</option>
+      </select>
+
+      <span id="ptgNameBadge" class="petugas-badge"></span>
+
+      <!-- Tombol reset data transaksi/pengguna (akun petugas tidak dihapus) -->
+      <button type="button" class="btn-ptg" id="scanResetBtn">Reset Data</button>
+      <div id="scanResetConfirm" style="display: none; align-items: center; gap: 0.4rem;">
+        <button type="button" class="btn-ptg btn-ptg-danger" id="scanResetYes">Ya, Hapus Data</button>
+        <button type="button" class="btn-ptg" id="scanResetNo">Batal</button>
+      </div>
+
+      <button type="button" class="btn-ptg btn-ptg-danger" id="ptgLogoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- Area utama scanner: kolom kiri input QR/plat dan kolom kanan hasil validasi -->
+  <main class="scanner-grid">
+    <!-- Panel input kamera QR, simulasi JSON QR, dan input plat manual -->
+    <section class="panel-box">
+      <h2 class="panel-title">Pemindai QR dan Input Plat</h2>
+      <p class="panel-sub">Gunakan kamera QR, simulasi payload QR, atau input manual plat nomor.</p>
+
+      <!-- Wadah kamera pembaca QR dari library html5-qrcode -->
+      <div id="qr-reader" class="qr-reader-box"></div>
+
+      <div class="field-group">
+        <label for="simQrInput" class="field-label">Simulasi Scan QR (JSON atau Plat)</label>
+        <div class="input-row">
+          <input type="text" id="simQrInput" class="input-field" placeholder='Contoh: {"plat":"D 1234 XYZ"}'>
+          <button type="button" class="btn-ptg btn-ptg-primary" id="btnSimQr">Proses QR</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="manualPlateInput" class="field-label">Input Manual Plat Nomor</label>
+        <div class="input-row">
+          <input type="text" id="manualPlateInput" class="input-field" placeholder="Contoh: D 1234 XYZ">
+          <button type="button" class="btn-ptg btn-ptg-primary" id="btnManualPlate">Validasi Plat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel tampilan status hasil validasi (Diterima/Ditolak) dan ringkasan aturan -->
+    <section>
+      <div class="result-panel" id="resultPanel">
+        <div class="result-status" id="resultStatusTitle">MENUNGGU PEMINDAIAN</div>
+        <div class="result-plate-big" id="resultPlate">--- ---</div>
+        <div class="result-reason" id="resultReason">Arahkan QR Code atau masukkan plat nomor.</div>
+      </div>
+
+      <div class="panel-box rules-note">
+        <strong>Aturan Validasi Otomatis:</strong>
+        <ol>
+          <li>Cek plat terdaftar dan langganan aktif.</li>
+          <li>Cek anti-passback paket motor (maks. 1 motor dari paket sama di dalam kampus).</li>
+          <li>Catat log otomatis ke histori dan perbarui posisi kendaraan.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tabel 10 log pemindaian terakhir pada sesi kerja petugas -->
+  <section class="log-table-wrap">
+    <div class="panel-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
+        <h3 class="panel-title" style="margin-bottom: 0;">10 Log Scan Terakhir</h3>
+        <button type="button" class="btn-ptg" id="clearSessionLogsBtn">Bersihkan Log Sesi</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Gerbang</th>
+              <th>Plat</th>
+              <th>Arah</th>
+              <th>Hasil</th>
+            </tr>
+          </thead>
+          <tbody id="scanLogBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library pemindai QR kamera dan skrip logika scanner -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="../portal-pengguna/assets/js/store.js"></script>
+  <script src="assets/js/auth-petugas.js"></script>
+  <script src="assets/js/scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/portal-pengguna/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/portal-pengguna",
+      "destination": "/portal-pengguna/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/portal-petugas",
+      "destination": "/portal-petugas/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/portal-pengguna/app",
+      "destination": "/portal-pengguna/app/dashboard.html",
+      "permanent": false
+    }
+  ]
+}

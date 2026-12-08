@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Parkir - Sekarep Park</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+  <!-- Latar belakang drawer mobile -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar navigasi member -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-top">
+          <a href="../index.html" class="brand-logo"><span class="brand-mark">SP</span><span>Sekarep Park</span></a>
+          <div class="sidebar-user" id="sidebarUserInfo"></div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">Dashboard</a>
+          <a href="kendaraan.html" class="nav-item">Kendaraan Saya</a>
+          <a href="langganan.html" class="nav-item">Langganan dan Bayar</a>
+          <a href="kartu.html" class="nav-item active">Kartu Parkir (QR)</a>
+          <a href="histori.html" class="nav-item">Histori Parkir</a>
+          <a href="bantuan.html" class="nav-item">Bantuan (CS)</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-logout" id="logoutBtn">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <!-- Konten utama Kartu Digital dan Kartu Fisik -->
+    <main class="app-main">
+      <div class="mobile-topbar">
+        <a href="../index.html" class="brand-logo"><span class="brand-mark">SP</span><span>Sekarep Park</span></a>
+        <button type="button" class="btn btn-outline btn-sm" id="openDrawerBtn">Menu</button>
+      </div>
+
+      <div class="app-topbar">
+        <div>
+          <h1>Kartu Parkir</h1>
+          <p>Tunjukkan QR Code dinamis saat masuk atau keluar gerbang.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Kolom kiri: Kartu Digital QR Dinamis yang refresh setiap 30 detik -->
+        <section class="card">
+          <div class="row-between" style="margin-bottom: 0.75rem;">
+            <h3>Kartu Digital</h3>
+            <span class="badge badge-accent">Refresh: <span id="qrTimer">30</span>d</span>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="selectVehicleQr" class="form-label">Pilih Kendaraan</label>
+            <select id="selectVehicleQr" class="form-input"></select>
+          </div>
+
+          <div class="digital-pass">
+            <div class="row-between small" style="font-weight: 700;">
+              <span>SEKAREP PARK PASS</span>
+              <span id="qrStatusBadge" class="badge badge-active">AKTIF</span>
+            </div>
+
+            <div class="qr-container-box">
+              <div id="qrcodeRender"></div>
+              <small id="qrTokenLabel" style="margin-top: 0.45rem; font-size: 0.75rem; color: #38152E;"></small>
+
+              <!-- Overlay saat kendaraan belum memiliki langganan aktif -->
+              <div class="expired-overlay" id="expiredOverlay">
+                <strong>Langganan Berakhir / Belum Aktif</strong>
+                <p class="muted small" style="margin: 0.4rem 0 0.75rem;">QR Code dinonaktifkan.</p>
+                <a href="langganan.html" class="btn btn-primary btn-sm">Perpanjang</a>
+              </div>
+            </div>
+
+            <div style="text-align: center;">
+              <div id="passPlateDisplay" style="font-size: 1.45rem; font-weight: 700; letter-spacing: 0.05em;">-</div>
+              <div id="passOwnerDisplay" class="muted small">-</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kolom kanan: pengajuan dan pengelolaan status cetak Kartu Fisik -->
+        <section class="card">
+          <h3>Kartu Fisik Kustom (+Rp20.000)</h3>
+          <p class="muted small" style="margin: 0.35rem 0 0.85rem;">
+            Pilih tema kartu dan ajukan cetak. Pengambilan di Pos Layanan Utama.
+          </p>
+
+          <div class="form-group">
+            <label for="temaKartu" class="form-label">Tema Warna Kartu</label>
+            <select id="temaKartu" class="form-input">
+              <option value="Navy Kampus">Navy Kampus</option>
+              <option value="Biru Kampus">Biru Kampus</option>
+              <option value="Minimalis Gelap">Minimalis Gelap</option>
+            </select>
+          </div>
+
+          <div class="physical-preview theme-navy" id="physicalPreview">
+            <div class="muted small">KARTU PARKIR FISIK - SEKAREP PARK</div>
+            <div style="font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0;" id="physPlate">-</div>
+            <div class="small" id="physHolder">-</div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" style="margin-top: 1rem;" id="btnAjukanCetak">
+            Ajukan Cetak Kartu Fisik (Rp20.000)
+          </button>
+
+          <div id="cetakFeedback" class="form-feedback"></div>
+          <div id="cetakStatusBox" style="margin-top: 1rem;"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Navigasi bawah khusus tampilan mobile -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html">Home</a>
+    <a href="kendaraan.html">Kendaraan</a>
+    <a href="kartu.html" class="active">QR Kartu</a>
+    <a href="langganan.html">Bayar</a>
+    <a href="histori.html">Histori</a>
+  </nav>
+
+  <!-- Library generator QR Code dan skrip kartu -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/kartu.js"></script>
+</body>
+</html>

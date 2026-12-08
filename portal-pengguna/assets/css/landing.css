@@ -1,0 +1,616 @@
+/* Gaya khusus halaman landing (index.html) dan halaman login/daftar (login.html) */
+
+/* Header navigasi atas */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.nav-links a:hover {
+  color: var(--blue-dark);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.42rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* Bagian Hero dengan aksen bidang krem lembut di sisi kanan */
+.hero {
+  position: relative;
+  background-color: var(--bg-surface);
+  padding: 4.5rem 0 4.25rem;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48%;
+  height: 100%;
+  background-color: var(--cream);
+  border-bottom-left-radius: 180px;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.65rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.18;
+  margin-bottom: 1rem;
+}
+
+.hero-lead {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.75rem;
+  max-width: 460px;
+}
+
+/* Dropdown tombol Masuk ke Sistem pada Hero */
+.login-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 240px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  z-index: 20;
+}
+
+.dropdown-menu.open {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--navy);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--cream);
+}
+
+/* Penempatan foto gedung kampus pada Hero agar proporsional */
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+/* Bagian konten umum dan judul terpusat */
+.page-section {
+  padding: 4rem 0;
+  background-color: var(--bg-surface);
+}
+
+.page-section-alt {
+  background-color: var(--bg-page);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.25rem;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.section-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.55rem;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Bagian Informasi (kolom foto area parkir dan daftar poin pengumuman) */
+.info-layout {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.info-photo-box {
+  margin: 0;
+}
+
+.info-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.photo-caption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+.info-content {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.info-content p {
+  margin-bottom: 0.85rem;
+  color: var(--text-muted);
+}
+
+.info-list {
+  padding-left: 1.25rem;
+  list-style: decimal;
+  color: var(--text-muted);
+}
+
+.info-list li {
+  margin-bottom: 0.55rem;
+}
+
+/* Bagian Peraturan dan Tahapan Pendaftaran (tab sederhana) */
+.rules-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.rules-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab-trigger {
+  padding: 0.55rem 1.15rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--bg-page);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tab-trigger:hover {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.tab-trigger.active {
+  background-color: var(--yellow);
+  border-color: #EAB308;
+  color: var(--navy);
+}
+
+.tab-panel {
+  display: none;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 1.5rem 1.75rem;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.8rem;
+}
+
+.rules-list {
+  padding-left: 1.2rem;
+  list-style: decimal;
+  color: var(--text-main);
+  font-size: 0.94rem;
+}
+
+.rules-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Tabel tarif dengan sel terpisah (header abu gelap, subheader biru, grup kuning) */
+.tarif-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.tarif-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  font-size: 0.9rem;
+}
+
+.tarif-table th,
+.tarif-table td {
+  padding: 0.72rem 0.9rem;
+  border-radius: 5px;
+  text-align: left;
+  border: none;
+}
+
+.tarif-head th {
+  background-color: var(--slate-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: center;
+  text-transform: none;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+}
+
+.tarif-subhead th {
+  background-color: var(--blue);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: center;
+  text-transform: none;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+}
+
+.tarif-group td {
+  background-color: var(--yellow);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.tarif-row td {
+  background-color: var(--cell-bg);
+  color: var(--navy);
+}
+
+.tarif-row td:first-child,
+.tarif-head th:first-child,
+.tarif-subhead th:first-child {
+  text-align: center;
+  width: 48px;
+}
+
+.tarif-note {
+  max-width: 960px;
+  margin: 0.85rem auto 0;
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Daftar FAQ (header pertanyaan krem dan isi jawaban putih) */
+.faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.faq-item summary {
+  background-color: var(--cream);
+  color: var(--navy);
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--danger);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.faq-item[open] summary::after {
+  content: "-";
+}
+
+.faq-item p {
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  padding: 1rem 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* Footer informasi kontak dan tautan sistem */
+.site-footer {
+  background-color: var(--navy);
+  color: #CBD5E1;
+  padding: 3rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.site-footer .brand-title,
+.site-footer .brand-sub,
+.site-footer h4 {
+  color: #FFFFFF;
+}
+
+.site-footer h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer p,
+.site-footer li {
+  font-size: 0.88rem;
+  color: #CBD5E1;
+  margin-bottom: 0.4rem;
+}
+
+.site-footer a:hover {
+  color: var(--yellow);
+}
+
+.footer-bottom {
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: #94A3B8;
+}
+
+/* Tombol mengambang untuk kembali ke bagian paling atas halaman */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--yellow);
+  color: var(--navy);
+  border: 1px solid #EAB308;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  z-index: 50;
+}
+
+.back-to-top:hover {
+  background-color: var(--yellow-hover);
+}
+
+/* Gaya halaman login dan pendaftaran akun member (login.html) */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  background-color: var(--bg-page);
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-header {
+  margin-bottom: 1.25rem;
+}
+
+.login-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.login-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.login-links {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.login-links a:hover {
+  color: var(--blue-dark);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.auth-tab-btn {
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-page);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.auth-tab-btn.active {
+  background-color: var(--yellow);
+  border-color: #EAB308;
+  color: var(--navy);
+}
+
+.auth-tab-panel {
+  display: none;
+}
+
+.auth-tab-panel.active {
+  display: block;
+}
+
+.reset-box {
+  margin-top: 1.15rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+/* Aturan responsif untuk tablet dan ponsel */
+@media (max-width: 900px) {
+  .hero::after {
+    width: 100%;
+    height: 45%;
+    top: auto;
+    bottom: 0;
+    border-bottom-left-radius: 0;
+  }
+  .hero-grid,
+  .info-layout {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-surface);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+    gap: 0.85rem;
+    z-index: 30;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .section-heading h2 {
+    font-size: 1.65rem;
+  }
+}

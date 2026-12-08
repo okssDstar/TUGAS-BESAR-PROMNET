@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Parkir Kampus - Sekarep Park</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body id="top">
+
+  <!-- Header navigasi atas: logo sistem di kiri dan menu navigasi di kanan -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">SP</span>
+        <span class="brand-text">
+          <span class="brand-sub">Sistem Parkir</span>
+          <span class="brand-title">Sekarep Park</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#peraturan">Peraturan</a>
+        <a href="#pendaftaran">Pendaftaran</a>
+        <a href="#tarif">Tarif</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <!-- Tombol menu khusus tampilan layar kecil -->
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bagian Hero: judul utama, tombol dropdown login, dan foto gedung kampus -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <h1>Yuk, Berlangganan Parkir</h1>
+          <p class="hero-lead">
+            Daftar sekali untuk akses parkir motor dan mobil di lingkungan kampus selama 6 atau 12 bulan dengan Kartu Digital QR Code.
+          </p>
+
+          <!-- Dropdown pilihan portal masuk untuk civitas atau petugas pos jaga -->
+          <div class="login-dropdown" id="loginDropdown">
+            <button type="button" class="btn btn-yellow btn-lg" id="loginToggleBtn" aria-expanded="false">
+              Masuk ke Sistem &#9662;
+            </button>
+            <div class="dropdown-menu" id="loginMenu">
+              <a href="login.html">Civitas Akademika (@upiw.edu)</a>
+              <a href="../portal-petugas/index.html">Petugas Pos Jaga</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foto utama gedung kampus dengan rasio 4:3 -->
+        <div class="hero-media">
+          <img
+            src="assets/img/gedung-kampus.jpg"
+            alt="Gedung utama lingkungan kampus Sekarep Park"
+            width="515"
+            height="388"
+            class="hero-photo"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Informasi: foto area parkir dan ringkasan aturan operasional -->
+    <section class="page-section page-section-alt" id="informasi">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Info Parkir</span>
+          <h2>Informasi</h2>
+        </div>
+
+        <div class="info-layout">
+          <figure class="info-photo-box">
+            <img
+              src="assets/img/area-parkir.jpg"
+              alt="Area parkir sepeda motor beratap di lingkungan kampus"
+              width="678"
+              height="452"
+              class="info-photo"
+            >
+            <figcaption class="photo-caption">Area parkir sepeda motor di lingkungan kampus.</figcaption>
+          </figure>
+
+          <div class="info-content">
+            <p>
+              Ketentuan operasional pengelolaan parkir dan izin masuk kendaraan bagi civitas akademika (@upiw.edu):
+            </p>
+            <ol class="info-list">
+              <li>Pendaftaran kendaraan dan pembayaran langganan dilakukan secara daring dengan email resmi <strong>@upiw.edu</strong>.</li>
+              <li>Akses di <strong>Gerbang Utama</strong> dan <strong>Gerbang Timur</strong> memakai Kartu Digital QR Code yang diperbarui otomatis setiap 30 detik.</li>
+              <li>Pencetakan Kartu Fisik (+Rp20.000) bersifat opsional dan dapat diambil di <strong>Pos Layanan Utama</strong>.</li>
+              <li>Paket motor (Rp50.000) mencakup maksimal 2 unit dengan aturan <strong>anti-passback</strong> (maksimal 1 motor di dalam kampus bersamaan).</li>
+              <li>Paket mobil berlaku maksimal 2 unit per akun dengan tagihan terpisah per unit (Rp120.000/unit).</li>
+              <li>Jika ponsel kehabisan daya atau QR sulit terbaca, petugas menyediakan validasi manual plat nomor di Portal Petugas.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Peraturan dan Tahapan Pendaftaran dengan navigasi tab sederhana -->
+    <section class="page-section" id="peraturan">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Ketentuan Layanan</span>
+          <h2>Peraturan &amp; Pendaftaran</h2>
+          <p>Pilih kategori di bawah ini untuk melihat aturan pengguna dan langkah pendaftaran.</p>
+        </div>
+
+        <div class="rules-wrap" id="pendaftaran">
+          <div class="rules-tabs" role="tablist" aria-label="Peraturan dan Pendaftaran">
+            <button type="button" class="tab-trigger active" data-tab="tab-mahasiswa" role="tab" aria-selected="true">Peraturan Mahasiswa</button>
+            <button type="button" class="tab-trigger" data-tab="tab-pegawai" role="tab" aria-selected="false">Dosen &amp; Tendik</button>
+            <button type="button" class="tab-trigger" data-tab="tab-daftar" role="tab" aria-selected="false">Tahapan Pendaftaran</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-mahasiswa" role="tabpanel">
+            <h3>Ketentuan Parkir Mahasiswa</h3>
+            <ol class="rules-list">
+              <li>Masuk memakai akun email SSO @upiw.edu serta melampirkan foto STNK dan KTM aktif.</li>
+              <li>Kuota maksimal per akun adalah 2 unit motor (1 paket) dan 2 unit mobil (tagihan per unit).</li>
+              <li>Dua motor dalam satu paket tidak boleh berada di dalam area kampus pada waktu bersamaan.</li>
+              <li>Perubahan atau penghapusan kendaraan dapat dikelola dari menu Kendaraan Saya sesuai kebutuhan demo.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" id="tab-pegawai" role="tabpanel">
+            <h3>Ketentuan Parkir Dosen dan Tenaga Kependidikan</h3>
+            <ol class="rules-list">
+              <li>Login menggunakan email SSO @upiw.edu dan unggah foto STNK serta Kartu Pegawai.</li>
+              <li>Maksimal 2 unit mobil dan 2 unit motor dapat dikelola dalam satu akun pengguna.</li>
+              <li>Sistem menampilkan pengingat perpanjangan mulai H-14 sebelum masa aktif paket berakhir.</li>
+              <li>Pencetakan Kartu Fisik bersifat opsional dan status cetaknya dapat dipantau di portal.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" id="tab-daftar" role="tabpanel">
+            <h3>Tahapan Pendaftaran Langganan</h3>
+            <ol class="rules-list">
+              <li>Klik <strong>Masuk ke Sistem</strong>, buat akun pada tab Daftar Akun, atau login dengan akun @upiw.edu yang sudah dibuat.</li>
+              <li>Buka menu <strong>Kendaraan Saya</strong>, isi plat nomor serta merk/warna kendaraan, lalu simpan.</li>
+              <li>Buka menu <strong>Langganan dan Bayar</strong>, pilih durasi 6 atau 12 bulan, lalu konfirmasi pembayaran via QRIS atau Virtual Account.</li>
+              <li>Kartu Digital QR Code langsung aktif di menu <strong>Kartu Parkir</strong> untuk dipindai di gerbang.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Tabel Tarif Langganan Parkir (Mobil dan Motor) -->
+    <section class="page-section page-section-alt" id="tarif">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Tarif Langganan Parkir</span>
+          <h2>TARIF BERLANGGANAN</h2>
+          <p>Paket Langganan Izin Masuk Kampus untuk Kendaraan Roda 4 (Mobil) dan Roda 2 (Motor)</p>
+        </div>
+
+        <div class="tarif-wrap">
+          <table class="tarif-table">
+            <thead>
+              <tr class="tarif-head">
+                <th>No</th>
+                <th>Jangka Waktu</th>
+                <th>Tarif (Rp) *</th>
+                <th>Jangka Waktu</th>
+                <th>Tarif (Rp) *</th>
+              </tr>
+              <tr class="tarif-subhead">
+                <th>/</th>
+                <th colspan="2">Mobil</th>
+                <th colspan="2">Motor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="tarif-group">
+                <td colspan="5">Mahasiswa, Dosen, dan Tenaga Kependidikan (@upiw.edu)</td>
+              </tr>
+              <tr class="tarif-row">
+                <td>1</td>
+                <td>6 (enam) bulan - per unit</td>
+                <td>120.000</td>
+                <td>6 (enam) bulan - maks. 2 unit</td>
+                <td>50.000</td>
+              </tr>
+              <tr class="tarif-row">
+                <td>2</td>
+                <td>12 (dua belas) bulan - per unit</td>
+                <td>240.000</td>
+                <td>12 (dua belas) bulan - maks. 2 unit</td>
+                <td>100.000</td>
+              </tr>
+              <tr class="tarif-group">
+                <td colspan="5">Layanan Tambahan (Opsional)</td>
+              </tr>
+              <tr class="tarif-row">
+                <td>3</td>
+                <td>Cetak Kartu Fisik Kustom</td>
+                <td>20.000</td>
+                <td>Cetak Kartu Fisik Kustom</td>
+                <td>20.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="tarif-note">
+          * Pembayaran melalui QRIS atau Virtual Account. Kartu Digital QR Code aktif otomatis tanpa biaya cetak tambahan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bagian FAQ menggunakan elemen details/summary bawaan HTML -->
+    <section class="page-section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Tanya Jawab</span>
+          <h2>FAQ</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Apa maksud aturan anti-passback pada Paket Sepeda Motor?</summary>
+            <p>
+              Dalam 1 paket motor (Rp50.000), maksimal 2 unit motor dapat didaftarkan bergantian.
+              Namun, hanya 1 motor dari paket tersebut yang boleh berada di dalam area kampus pada waktu bersamaan.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bagaimana jika perlu mengganti data plat nomor kendaraan?</summary>
+            <p>
+              Pengguna dapat memperbarui data kendaraan atau mengajukan tiket melalui menu Bantuan (CS) kategori Ganti Kendaraan.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah wajib mencetak Kartu Fisik setelah berlangganan?</summary>
+            <p>
+              Tidak wajib. Kartu Digital dengan QR Code dinamis langsung aktif setelah pembayaran berhasil.
+              Kartu Fisik (Rp20.000) bersifat opsional dan diambil di Pos Layanan Utama.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bagaimana jika QR Code gagal terbaca atau ponsel habis baterai di gerbang?</summary>
+            <p>
+              Petugas pos jaga memiliki fitur Input Manual Plat Nomor pada Portal Petugas untuk memverifikasi status kendaraan secara langsung.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Langganan parkir sudah habis, apakah bisa diperpanjang kembali?</summary>
+            <p>
+              Ya, buka menu Langganan dan Bayar di portal member untuk memperpanjang masa aktif kendaraan yang terdaftar.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: identitas sistem, informasi kontak pos layanan, dan tautan akses cepat -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 0.75rem;">
+            <span class="brand-mark">SP</span>
+            <span class="brand-text">
+              <span class="brand-sub">Sistem Parkir</span>
+              <span class="brand-title">Sekarep Park</span>
+            </span>
+          </div>
+          <p>Sistem Pengelolaan Izin Masuk dan Parkir Kampus untuk Mahasiswa, Dosen, dan Tenaga Kependidikan.</p>
+        </div>
+
+        <div>
+          <h4>Informasi Kontak</h4>
+          <ul>
+            <li>Pos Layanan Utama Parkir Kampus</li>
+            <li>Layanan: Senin - Jumat, 08.00 - 16.00 WIB</li>
+            <li>Email: parkir@upiw.edu</li>
+            <li>Pos Gerbang: Gerbang Utama dan Gerbang Timur</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Tautan Sistem</h4>
+          <ul>
+            <li><a href="login.html">Portal Member (@upiw.edu)</a></li>
+            <li><a href="../portal-petugas/index.html">Portal Petugas Pos Jaga</a></li>
+            <li><a href="#peraturan">Peraturan dan Pendaftaran</a></li>
+            <li><a href="#tarif">Tabel Tarif Berlangganan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Sekarep Park - Sistem Parkir Kampus</span>
+        <span>Domain Resmi: @upiw.edu</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol kembali ke atas halaman -->
+  <a href="#top" class="back-to-top" aria-label="Kembali ke atas">&uarr;</a>
+
+  <script>
+    // Toggle menu navigasi pada tampilan perangkat mobile
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    }
+
+    // Buka/tutup menu dropdown tombol Masuk ke Sistem
+    const loginToggleBtn = document.getElementById('loginToggleBtn');
+    const loginMenu = document.getElementById('loginMenu');
+    if (loginToggleBtn && loginMenu) {
+      loginToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = loginMenu.classList.toggle('open');
+        loginToggleBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('click', () => {
+        loginMenu.classList.remove('open');
+        loginToggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    // Perpindahan tab antara Peraturan Mahasiswa, Dosen & Tendik, dan Tahapan Pendaftaran
+    const tabButtons = document.querySelectorAll('.tab-trigger');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((item) => {
+          item.classList.remove('active');
+          item.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach((panel) => panel.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histori Parkir - Sekarep Park</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+  <!-- Latar belakang drawer mobile -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar navigasi member -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-top">
+          <a href="../index.html" class="brand-logo"><span class="brand-mark">SP</span><span>Sekarep Park</span></a>
+          <div class="sidebar-user" id="sidebarUserInfo"></div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">Dashboard</a>
+          <a href="kendaraan.html" class="nav-item">Kendaraan Saya</a>
+          <a href="langganan.html" class="nav-item">Langganan dan Bayar</a>
+          <a href="kartu.html" class="nav-item">Kartu Parkir (QR)</a>
+          <a href="histori.html" class="nav-item active">Histori Parkir</a>
+          <a href="bantuan.html" class="nav-item">Bantuan (CS)</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-logout" id="logoutBtn">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <!-- Konten utama filter dan tabel histori keluar-masuk parkir -->
+    <main class="app-main">
+      <div class="mobile-topbar">
+        <a href="../index.html" class="brand-logo"><span class="brand-mark">SP</span><span>Sekarep Park</span></a>
+        <button type="button" class="btn btn-outline btn-sm" id="openDrawerBtn">Menu</button>
+      </div>
+
+      <div class="app-topbar">
+        <div>
+          <h1>Histori Keluar-Masuk Parkir</h1>
+          <p>Log otomatis dari validasi petugas di Gerbang Utama dan Gerbang Timur.</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <!-- Baris filter berdasarkan nomor plat dan tanggal -->
+        <div class="two-col-grid" style="margin-bottom: 1.25rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="filterPlat" class="form-label">Filter Kendaraan</label>
+            <select id="filterPlat" class="form-input">
+              <option value="semua">Semua Kendaraan</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="filterTanggal" class="form-label">Filter Tanggal</label>
+            <input type="date" id="filterTanggal" class="form-input">
+          </div>
+        </div>
+
+        <!-- Tabel catatan riwayat parkir dengan tombol hapus per baris -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu Masuk</th>
+                <th>Waktu Keluar</th>
+                <th>Plat Nomor</th>
+                <th>Gerbang</th>
+                <th>Durasi</th>
+                <th>Status Sesi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="historiTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Navigasi bawah khusus tampilan mobile -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html">Home</a>
+    <a href="kendaraan.html">Kendaraan</a>
+    <a href="kartu.html">QR Kartu</a>
+    <a href="langganan.html">Bayar</a>
+    <a href="histori.html" class="active">Histori</a>
+  </nav>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/histori.js"></script>
+</body>
+</html>

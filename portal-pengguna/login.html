@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk dan Daftar Akun - Sekarep Park</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+
+  <!-- Pembungkus halaman login/registrasi agar berada di tengah layar -->
+  <div class="login-page">
+    <div class="login-wrapper">
+
+      <!-- Judul halaman dan tautan kembali ke beranda -->
+      <div class="login-header">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-mark">SP</span>
+          <span>Sekarep Park</span>
+        </a>
+        <h1>Portal Civitas Akademika</h1>
+        <p>Masuk atau daftarkan akun baru menggunakan email resmi <strong>@upiw.edu</strong>.</p>
+      </div>
+
+      <!-- Kartu form utama dengan dua tab: Masuk dan Daftar Akun -->
+      <div class="card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn active" data-auth-tab="panelLogin">Masuk</button>
+          <button type="button" class="auth-tab-btn" data-auth-tab="panelRegister">Daftar Akun</button>
+        </div>
+
+        <!-- Panel Tab 1: Form Masuk akun member yang sudah terdaftar -->
+        <div id="panelLogin" class="auth-tab-panel active">
+          <form id="ssoLoginForm" novalidate>
+            <div class="form-group">
+              <label for="ssoEmail" class="form-label">Email SSO Kampus</label>
+              <input type="email" id="ssoEmail" class="form-input" placeholder="nama@upiw.edu" autocomplete="email" required>
+              <span id="emailError" class="form-error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="ssoPassword" class="form-label">Kata Sandi</label>
+              <input type="password" id="ssoPassword" class="form-input" placeholder="Masukkan kata sandi" required>
+              <span id="passwordError" class="form-error-msg"></span>
+            </div>
+
+            <button type="submit" class="btn btn-yellow btn-block btn-lg">
+              Masuk ke Portal Member
+            </button>
+          </form>
+        </div>
+
+        <!-- Panel Tab 2: Form Daftar Akun member baru secara manual -->
+        <div id="panelRegister" class="auth-tab-panel">
+          <form id="ssoRegisterForm" novalidate>
+            <div class="form-group">
+              <label for="regNama" class="form-label">Nama Lengkap</label>
+              <input type="text" id="regNama" class="form-input" placeholder="Masukkan nama lengkap" required>
+              <span id="regNamaError" class="form-error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regNim" class="form-label">NIM / NIP</label>
+              <input type="text" id="regNim" class="form-input" placeholder="Masukkan NIM atau NIP" required>
+              <span id="regNimError" class="form-error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regRole" class="form-label">Peran Civitas</label>
+              <select id="regRole" class="form-input">
+                <option value="Mahasiswa">Mahasiswa</option>
+                <option value="Dosen">Dosen</option>
+                <option value="Tendik">Tenaga Kependidikan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="regUnit" class="form-label">Program Studi / Unit Kerja</label>
+              <input type="text" id="regUnit" class="form-input" placeholder="Contoh: Ilmu Komputer" required>
+              <span id="regUnitError" class="form-error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" class="form-label">Email Kampus (@upiw.edu)</label>
+              <input type="email" id="regEmail" class="form-input" placeholder="nama@upiw.edu" required>
+              <span id="regEmailError" class="form-error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword" class="form-label">Kata Sandi</label>
+              <input type="password" id="regPassword" class="form-input" placeholder="Minimal 4 karakter" required>
+              <span id="regPasswordError" class="form-error-msg"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              Daftar dan Masuk
+            </button>
+          </form>
+        </div>
+
+        <div class="login-links">
+          <a href="index.html">Kembali ke Beranda</a>
+          <a href="../portal-petugas/index.html">Portal Petugas Gerbang</a>
+        </div>
+      </div>
+
+      <!-- Kotak status jumlah akun terdaftar dan tombol reset data demo -->
+      <aside class="reset-box" aria-label="Status Penyimpanan Demo">
+        <div class="row-between">
+          <span class="small muted">Akun member terdaftar: <strong id="registeredCount" style="color: var(--navy);">0</strong></span>
+          <button type="button" class="btn btn-outline btn-sm" id="loginResetBtn">Reset Semua Data</button>
+        </div>
+
+        <div id="loginResetConfirm" class="row-between" style="display: none; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light);">
+          <span class="small" style="color: var(--navy);">Hapus seluruh data dan mulai dari nol?</span>
+          <div class="row-gap">
+            <button type="button" class="btn btn-yellow btn-sm" id="loginResetYes">Ya, Reset</button>
+            <button type="button" class="btn btn-outline btn-sm" id="loginResetNo">Batal</button>
+          </div>
+        </div>
+
+        <div id="loginResetFeedback" class="feedback-msg"></div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Skrip penyimpanan lokal dan logika login/registrasi -->
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

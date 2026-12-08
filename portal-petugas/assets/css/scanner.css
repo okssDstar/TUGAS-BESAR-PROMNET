@@ -1,0 +1,389 @@
+/* Palet warna terang dan variabel dasar portal petugas */
+:root {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --navy: #111A3A;
+  --blue-dark: #2563EB;
+  --yellow: #FDE047;
+  --yellow-hover: #FACC15;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-color: #CBD5E1;
+  --border-light: #E2E8F0;
+  --ok-bg: #DCFCE7;
+  --ok-border: #16A34A;
+  --ok-text: #14532D;
+  --err-bg: #FEE2E2;
+  --err-border: #DC2626;
+  --err-text: #7F1D1D;
+  --radius: 6px;
+}
+
+/* Reset dasar margin dan padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--blue-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+/* Navigasi atas halaman scanner petugas */
+.petugas-topbar {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.petugas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background-color: var(--yellow);
+  border: 1px solid #EAB308;
+  color: var(--navy);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.petugas-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.control-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.petugas-badge {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Komponen form, input, dan tombol aksi */
+.field-group {
+  margin-bottom: 1rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-field,
+.select-field {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.54rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.input-field {
+  width: 100%;
+  flex: 1;
+}
+
+.input-field:focus,
+.select-field:focus {
+  outline: none;
+  border-color: var(--blue-dark);
+}
+
+.btn-ptg {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.54rem 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  background-color: var(--bg-surface);
+  color: var(--navy);
+}
+
+.btn-ptg-primary {
+  background-color: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #FFFFFF;
+}
+
+.btn-ptg-primary:hover {
+  background-color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-ptg-yellow {
+  background-color: var(--yellow);
+  border-color: #EAB308;
+  color: var(--navy);
+  width: 100%;
+  padding: 0.72rem;
+}
+
+.btn-ptg-yellow:hover {
+  background-color: var(--yellow-hover);
+}
+
+.btn-ptg-danger {
+  background-color: var(--bg-surface);
+  border-color: #FCA5A5;
+  color: var(--err-border);
+}
+
+.btn-ptg-danger:hover {
+  background-color: var(--err-bg);
+}
+
+/* Tata letak halaman login petugas */
+.login-ptg-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 430px;
+}
+
+.login-header {
+  margin-bottom: 1.15rem;
+}
+
+.login-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.login-header p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.error-msg {
+  color: var(--err-border);
+  font-size: 0.84rem;
+  margin-bottom: 0.75rem;
+  min-height: 1.1rem;
+}
+
+.login-footer-note {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.feedback-msg {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--blue-dark);
+  background-color: #EFF6FF;
+  color: var(--navy);
+  font-size: 0.84rem;
+  display: none;
+}
+
+.feedback-msg.show {
+  display: block;
+}
+
+/* Panel utama scanner dan hasil validasi */
+.panel-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+}
+
+.panel-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.panel-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.scanner-grid {
+  max-width: 1120px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.qr-reader-box {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+}
+
+.result-panel {
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  text-align: center;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-surface);
+  margin-bottom: 1.25rem;
+}
+
+/* Status akses diterima (hijau) dan ditolak (merah) */
+.result-panel.status-ok {
+  background-color: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.result-panel.status-err {
+  background-color: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+
+.result-status {
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.result-plate-big {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0.45rem 0;
+}
+
+.result-reason {
+  font-size: 0.9rem;
+}
+
+.rules-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.rules-note strong {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.rules-note ol {
+  padding-left: 1.15rem;
+}
+
+/* Tabel log pemindaian terakhir */
+.log-table-wrap {
+  max-width: 1120px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.25rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+th {
+  background-color: var(--bg-page);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.log-ok {
+  color: var(--ok-text);
+  font-weight: 600;
+}
+
+.log-err {
+  color: var(--err-text);
+  font-weight: 600;
+}
+
+/* Tata letak responsif pada layar sempit */
+@media (max-width: 900px) {
+  .scanner-grid {
+    grid-template-columns: 1fr;
+  }
+}
